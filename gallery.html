@@ -23,6 +23,18 @@
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/responsive.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.YOUR-DOMAIN.com/index.html"}, {"@type": "ListItem", "position": 2, "name": "Gallery", "item": "https://www.YOUR-DOMAIN.com/gallery.html"}]}</script>
+<style id="nbs-watermark">
+/* NBS watermark on every gallery image */
+.g-item{position:relative;overflow:hidden}
+.g-item::after,.nbs-wm::after{content:"NBS";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 clamp(2.2rem,7vw,4.2rem)/1 Georgia,"Times New Roman",serif;letter-spacing:.18em;color:rgba(255,255,255,.38);text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 14px rgba(0,0,0,.25);transform:rotate(-24deg);pointer-events:none;user-select:none;z-index:2}
+.g-item::before{content:"NBS  NBS  NBS";position:absolute;right:8px;bottom:8px;font:700 .7rem/1 Arial,sans-serif;letter-spacing:.15em;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;z-index:2;display:none}
+.g-item .cap{z-index:3}
+.nbs-wm{position:relative;display:inline-block}
+</style>
+<script>
+/* Adds the NBS watermark to the enlarged (lightbox) image too */
+(function(){try{var o=new MutationObserver(function(){document.querySelectorAll('[class*="lightbox"] img,[class*="lb-"] img,[id*="lightbox"] img').forEach(function(i){var p=i.parentElement;if(p&&!p.classList.contains('nbs-wm')&&!p.classList.contains('g-item')){p.classList.add('nbs-wm')}})});o.observe(document.body,{childList:true,subtree:true})}catch(e){}})();
+</script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -88,7 +100,7 @@
 <span class="eyebrow" style="color:var(--gold-light)">N.B.S. Jari Merchants</span>
 <h2>HAVE OLD SILK SAREES? DISCOVER THEIR VALUE.</h2><p>Connect with N.B.S. Jari Merchants for more information about selling your old silk sarees.</p>
 <div class="btns"><a class="btn btn-gold" href="tel:+919345449445"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> Call Now</a>
-<a class="btn btn-outline-light" href="https://wa.me/919345449445?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg> WhatsApp Us</a></div></div></section>
+<a class="btn btn-outline-light" href="https://wa.me/919003196337?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg> WhatsApp Us</a></div></div></section>
 </main>
 <footer class="site-footer"><div class="container footer-top">
   <div><a class="footer-logo" href="index.html" aria-label="N.B.S. Jari Merchants — home"><img src="assets/logo/nbs-logo-600.png" srcset="assets/logo/nbs-logo-600.png 600w, assets/logo/nbs-logo-1200.png 1200w" sizes="180px" alt="N.B.S. Jari Merchants logo" width="600" height="200"></a>
@@ -99,7 +111,7 @@
   <div><h3>Contact Details</h3><ul class="f-contact">
     <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span><strong>N.B.S. Jari Merchants</strong><br>Proprietor: N.B. Stalin<br>Door No. 297/196, Gandhi Road,<br>Opp. Theradi,<br>Kancheepuram – 631501,<br>Tamil Nadu, India.</span></li>
     <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span><a href="tel:+919345449445">+91 93454 49445</a><br><a href="tel:+919003196337">+91 90031 96337</a></span></li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span><a href="https://wa.me/919345449445?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener">Chat on WhatsApp</a></span></li>
+    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span><a href="https://wa.me/919003196337?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener">Chat on WhatsApp</a></span></li>
   </ul></div>
 </div>
 <div class="footer-bottom"><div class="container">
@@ -109,11 +121,11 @@
 <div class="float-stack">
   <button type="button" class="fab fab-top" aria-label="Back to top"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></button>
   <a class="fab fab-call" href="tel:+919345449445" aria-label="Call N.B.S. Jari Merchants"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></a>
-  <a class="fab fab-wa" href="https://wa.me/919345449445?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
+  <a class="fab fab-wa" href="https://wa.me/919003196337?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
 </div>
 <nav class="sticky-bar" aria-label="Quick contact">
   <a href="tel:+919345449445"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>CALL</a>
-  <a href="https://wa.me/919345449445?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WHATSAPP</a>
+  <a href="https://wa.me/919003196337?text=Hello%20N.B.S.%20Jari%20Merchants%2C%20I%20would%20like%20to%20enquire%20about%20selling%20my%20old%20silk%20sarees." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WHATSAPP</a>
   <a href="contact.html#enquiry"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>ENQUIRE</a>
 </nav>
 <script src="js/main.js" defer></script>
