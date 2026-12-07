@@ -190,14 +190,14 @@
 /* NBS watermark */
 document.addEventListener('DOMContentLoaded', (function () {
   var TEXT = 'NBS';
-  var SELECTOR = '.g-item';   // boxes that hold a gallery image
+  var SELECTOR = '.g-item, .card-img';   // gallery boxes and "What We Buy" cards
 
   var style = document.createElement('style');
   style.textContent =
-    SELECTOR + '{position:relative;isolation:isolate}' +
+    SELECTOR + '{display:block;position:relative;isolation:isolate}' +
     '.nbs-wm{position:absolute;left:10px;bottom:8px;z-index:5;pointer-events:none;user-select:none;' +
-    'font:600 14px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:3px;color:#fff;' +
-    'opacity:.4;text-shadow:0 0 2px rgba(0,0,0,.5)}' +
+    'font:700 17px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:3px;color:#fff;' +
+    'opacity:.6;text-shadow:0 0 2px rgba(0,0,0,.5)}' +
     '.nbs-wm-popup{position:fixed;bottom:auto;z-index:2147483647;display:none}' +
     '.g-item .cap{text-align:right}';   /* keeps the category name clear of the mark */
   document.head.appendChild(style);
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', (function () {
   }
 
   var galleryFiles = {};
-  document.querySelectorAll(SELECTOR + ' img').forEach(function (img) {
+  document.querySelectorAll('.g-item img, .card-img img').forEach(function (img) {
     galleryFiles[fileName(img.getAttribute('src'))] = true;
   });
 
