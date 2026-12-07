@@ -186,10 +186,100 @@
 <script src="js/carousel.js" defer></script>
 <script src="js/gallery.js" defer></script>
 <script src="js/interactions.js" defer></script>
-<script src="js/watermark.js" defer></script>
-  <script>
-  
-    
-  </script>
+<script>
+/* NBS watermark */
+document.addEventListener('DOMContentLoaded', (function () {
+  var TEXT = 'NBS';
+  var SELECTOR = '.g-item';   // boxes that hold a gallery image
+
+  var style = document.createElement('style');
+  style.textContent =
+    SELECTOR + '{position:relative;isolation:isolate}' +
+    '.nbs-wm{position:absolute;left:10px;bottom:8px;z-index:5;pointer-events:none;user-select:none;' +
+    'font:600 14px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:3px;color:#fff;' +
+    'opacity:.4;text-shadow:0 0 2px rgba(0,0,0,.5)}' +
+    '.nbs-wm-popup{position:fixed;bottom:auto;z-index:2147483647;display:none}' +
+    '.g-item .cap{text-align:right}';   /* keeps the category name clear of the mark */
+  document.head.appendChild(style);
+
+  function makeMark(extra) {
+    var s = document.createElement('span');
+    s.className = 'nbs-wm' + (extra ? ' ' + extra : '');
+    s.textContent = TEXT;
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+  }
+
+  // 1. Thumbnails
+  document.querySelectorAll(SELECTOR).forEach(function (box) {
+    box.appendChild(makeMark());
+  });
+
+  // 2. Popup: follow whichever gallery photo is being shown enlarged
+  var popupMark = makeMark('nbs-wm-popup');
+  document.body.appendChild(popupMark);
+
+  function fileName(url) {
+    return decodeURIComponent((url || '').split('?')[0].split('/').pop());
+  }
+
+  var galleryFiles = {};
+  document.querySelectorAll(SELECTOR + ' img').forEach(function (img) {
+    galleryFiles[fileName(img.getAttribute('src'))] = true;
+  });
+
+  function isShown(el) {
+    if (el.checkVisibility && !el.checkVisibility({
+      checkOpacity: true, checkVisibilityCSS: true,
+      opacityProperty: true, visibilityProperty: true
+    })) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 50 && r.height > 50 && r.right > 0 && r.left < innerWidth &&
+           r.bottom > 0 && r.top < innerHeight;
+  }
+
+  function inOverlay(el) {
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (el.tagName === 'DIALOG' || getComputedStyle(el).position === 'fixed') return true;
+    }
+    return false;
+  }
+
+  function findPopupImage() {
+    var imgs = document.images;
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.closest(SELECTOR)) continue;
+      if (!galleryFiles[fileName(img.currentSrc || img.src)]) continue;
+      if (inOverlay(img) && isShown(img)) return img;
+    }
+    return null;
+  }
+
+  // Area the picture really covers (handles object-fit: contain)
+  function pictureRect(img) {
+    var r = img.getBoundingClientRect();
+    var left = r.left, bottom = r.bottom;
+    if (getComputedStyle(img).objectFit === 'contain' && img.naturalWidth) {
+      var k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      left += (r.width - img.naturalWidth * k) / 2;
+      bottom -= (r.height - img.naturalHeight * k) / 2;
+    }
+    return { left: left, bottom: bottom };
+  }
+
+  function update() {
+    var img = findPopupImage();
+    if (!img) { popupMark.style.display = 'none'; return; }
+    var host = img.closest('dialog') || document.body;
+    if (popupMark.parentNode !== host) host.appendChild(popupMark);
+    popupMark.style.display = 'block';
+    var p = pictureRect(img);
+    popupMark.style.left = (p.left + 12) + 'px';
+    popupMark.style.top = (p.bottom - popupMark.offsetHeight - 12) + 'px';
+  }
+  setInterval(update, 100);
+}));
+</script>
 </body>
 </html>
